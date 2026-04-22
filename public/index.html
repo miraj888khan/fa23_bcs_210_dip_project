@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Exam App</title>
+</head>
+<body>
+    <h1>Welcome to my DevOps Exam Project!</h1>
+    <p>Total Visits: <span id="counter">Loading...</span></p>
+
+    <script>
+        fetch('/api/visit')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('counter').innerText = data.visits;
+            });
+    </script>
+</body>
+</html>
